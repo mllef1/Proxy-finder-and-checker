@@ -194,30 +194,43 @@ def proxy_check(unchecked_proxy):
 		}
 
 
+		
+
+
+
+
 		response = requests.get(
-		    'https://google.com', # you can set this to anything you want
+		    'https://github.com', # you can set this to anything you want
 		    proxies=unc_proxy,
-			timeout=10, #the lower this is the faster the proxies
+			timeout=15, #the lower this is the faster the proxies
 
 		)
 
 
+		stability_test = requests.get(
+                    'http://ifconfig.me', 
+                    proxies=unc_proxy,
+                        timeout=10,
+
+                )
+
+		
+		#all the comments are because of the apis recent update now they dont let you get the country info
 
 
-
-		getloc_proxy = unchecked_proxy.split(":")
-
-
-		getloc = requests.get(
-			'http://demo.ip-api.com/json/' + getloc_proxy[0] + '?fields=66842623&lang=en', #this is to find the location of the proxy ip
-			proxies=unc_proxy,
-	    	timeout=20,
-
-		) #the proxy is used for this one to make sure it doesnt break after one request
+		#getloc_proxy = unchecked_proxy.split(":")
 
 
-		ipjson = getloc.json()
-		location = ipjson['country']
+		#getloc = requests.get(
+		#	'http://demo.ip-api.com/json/' + getloc_proxy[0] + '?fields=66842623&lang=en', #this is to find the location of the proxy ip
+		#	proxies=unc_proxy,
+	    	#timeout=20,
+
+		#) #the proxy is used for this one to make sure it doesnt break after one request
+
+
+		#ipjson = getloc.json()
+		#location = ipjson['country']
 
 		elapsed_time = response.elapsed
 
@@ -232,8 +245,10 @@ def proxy_check(unchecked_proxy):
 
 
 
-
-		print(unchecked_proxy + spaces + "[ " + location + ", Request time: "+ str(elapsed_time.total_seconds()) +"  seconds ]")
+		
+		#elapsed_time = stability_test.elapsed
+		#print(unchecked_proxy + spaces + "[ " + location + ", Request time: "+ str(elapsed_time.total_seconds()) +"  seconds ]")
+		print(unchecked_proxy + spaces + "[ request time: " + str(elapsed_time.total_seconds()) +" ]") 
 		checked_file.write(unchecked_proxy + "\n")
 		checked_file.close()
 
@@ -247,7 +262,7 @@ def proxy_check(unchecked_proxy):
 
 	except requests.exceptions.Timeout:
 		pass
-	except:
+	except Exception as e:
 		pass
 
 amm_checked = 0 #ammount checked.  amount or ammount????
