@@ -99,7 +99,7 @@ for i in range(6):
 		good_proxies = good_proxies.json()
 
 		for proxy in good_proxies['data']['proxyList']:
-			proxy_list.write(proxy)
+			proxy_list.write(proxy + "\n")
 
 	except:
 		print("Error: Could not get good proxies")
