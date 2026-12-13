@@ -14,8 +14,8 @@ https://youtu.be/5SraF4MQTD8
 
 <h3>Latest update: </h3>
 
-<h6 style="color:gray;">October 30</h6>
-<p>Fixed the good source api link, they changed it. And it gets from the past 5 days from that source since they provide good proxies.</p>
+<h6 style="color:gray;">December 12</h6>
+<p>I did some funky stupid shit i dont remember or bother to write it down properly. sorry to anyone who decided to read the code. hopefully a little bit better, checked.txt will now be the first thing checked if you want to check previously working proxies. proxy dns choice too for the super paranoid.</p>
 
 <hr>
 
