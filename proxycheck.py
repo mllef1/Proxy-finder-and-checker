@@ -26,10 +26,51 @@ except ImportError as e:
 
 thread_amm = int(input("Ammount of threads you want [pick based on how fast your internet connection is and how good your computer is]: "))
 
+using_dns = input("Would you like to have the proxies do the dns stuff aswell? (y/n): ")
+
+
+
+
+
+#bring previously checked proxies first
+
+try:
+	proxy_list = open("socks5.txt", "r")
+	keep_for_later = proxy_list.read()
+	proxy_list.close()
+
+	checked_list = open("checked.txt", "r")
+	read_this_shit = checked_list.read()
+	proxy_list = open("socks5.txt", "w")
+	proxy_list.write(read_this_shit)
+	proxy_list.write("\n")
+	proxy_list.write(keep_for_later)
+
+except:
+	try:
+		checked_list = open("checked.txt", "r")
+		proxy_list = open("socks5.txt", "a")
+		for line in checked_list:
+			proxy_list.write(line)
+
+		checked_list.close()
+		proxy_list.close()
+	except:
+		pass
+
+
+
+
+
+
+
+
+
+
 
 #big ass list of links, add your links to the list
 socks5 = [
-	"https://github.com/RioMMO/ProxyFree/blob/main/SOCKS5.txt",
+	"https://raw.githubusercontent.com/RioMMO/ProxyFree/refs/heads/main/SOCKS5.txt",
 	"https://raw.githubusercontent.com/monosans/proxy-list/main/proxies_anonymous/socks5.txt",
 	"https://raw.githubusercontent.com/monosans/proxy-list/main/proxies/socks5.txt",
 	"https://raw.githubusercontent.com/TheSpeedX/PROXY-List/master/socks5.txt",
@@ -187,11 +228,16 @@ def proxy_check(unchecked_proxy):
 	try:
 
 
-
-		unc_proxy = {
-			"http": "socks5://" + unchecked_proxy,
-			"https": "socks5://" + unchecked_proxy
-		}
+		if using_dns == "y":
+			unc_proxy = {
+				"http": "socks5h://" + unchecked_proxy,
+				"https": "socks5h://" + unchecked_proxy
+			}
+		else:
+			unc_proxy = {
+				"http": "socks5://" + unchecked_proxy,
+				"https": "socks5://" + unchecked_proxy
+			}
 
 
 		
