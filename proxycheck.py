@@ -33,6 +33,7 @@ using_dns = input("Would you like to have the proxies do the dns stuff aswell? (
 
 
 #bring previously checked proxies first
+keep_for_later = ""
 
 try:
 	proxy_list = open("socks5.txt", "r")
@@ -44,7 +45,7 @@ try:
 	proxy_list = open("socks5.txt", "w")
 	proxy_list.write(read_this_shit)
 	proxy_list.write("\n")
-	proxy_list.write(keep_for_later)
+	
 
 except:
 	try:
@@ -144,6 +145,12 @@ for i in range(6):
 
 	except:
 		print("Error: Could not get good proxies")
+
+
+
+#this is here so all the rest of the ones from before are checked after the good proxies were written down.
+
+proxy_list.write(keep_for_later)
 
 
 print("Now the shitty ones")
